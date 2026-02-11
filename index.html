@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A sweet night-aesthetic birthday greeting.">
+  <title>Happy Birthday ✨💕</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Quicksand:wght@400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Anti Watermark & Fix Bug -->
+  <style>
+    /* PERBAIKAN BUG EMOJI: Membuat elemen dekorasi tidak merespon kursor */
+    #stars, #cats, .star, .cat {
+      pointer-events: none !important;
+      user-select: none;
+    }
+
+    [class*="photo"],
+    [class*="Photo"],
+    [class*="watermark"],
+    [class*="placeholder"],
+    [class*="loading"],
+    img[alt*="photo"],
+    img[alt*="Photo"] {
+      display: none !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+    }
+
+    * {
+      animation-delay: 0s !important;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Background Stars -->
+  <div id="stars"></div>
+
+  <!-- Floating Cats -->
+  <div id="cats"></div>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" autoplay loop>
+    <source src="SheHim.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Main Container -->
+  <div class="container">
+
+    <!-- Slide 0 -->
+    <div class="slide" id="slide-0">
+      <div class="card welcome-card">
+        <h1 class="title">🎂 Happy Birthday! 🎉</h1>
+        <p class="subtitle">Someone wants to say something...</p>
+        <button class="btn btn-primary" onclick="next()">Let's Go 💕</button>
+      </div>
+    </div>
+
+    <!-- Slide 1 -->
+    <div class="slide hidden" id="slide-1">
+      <div class="card message-card">
+        <div class="image-wrap">
+          <img id="photo" class="card-img" src="img1.jpg" alt="Photo">
+          <div class="img-placeholder" id="imgPlaceholder">
+            <div class="heart">❤</div>
+            <div class="placeholder-text">Foto belum ditambahkan</div>
+          </div>
+        </div>
+
+        <p id="text" class="message-text"></p>
+
+        <button class="btn btn-primary" onclick="next()">Next 💌</button>
+      </div>
+    </div>
+
+    <!-- Final Slide -->
+    <div class="slide hidden" id="slide-final">
+      <div class="card final-card">
+        <h2>One Last Thing... 💌</h2>
+
+        <p class="closing-message">
+          Thank you for being such an amazing person. I hope this year brings you endless joy,
+          laughter, and beautiful moments.
+        </p>
+
+        <p class="closing-message">
+          May you shine brighter than ever before! ⭐
+        </p>
+
+        <p class="closing-signature">With love,</p>
+        <p class="closing-signature">Lana Johannes ✨</p>
+
+        <button class="btn btn-secondary" onclick="restart()">Start Over 🔄</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti"></canvas>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+
+</body>
+</html>
